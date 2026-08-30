@@ -69,5 +69,4 @@ def test_todas_alocacoes_possuem_justificativa(cenario_base):
     for alocacao in resultado["alocacoes"]:
         assert isinstance(alocacao.justificativa, str)
         assert len(alocacao.justificativa) > 10, "A justificativa está vazia ou é muito curta!"
-        # Atualizamos a palavra exata que o teste procura para bater com o novo motor
         assert "Ocupação:" in alocacao.justificativa, "A justificativa não informa a ocupação, ferindo a explicabilidade."
