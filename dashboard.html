@@ -1,0 +1,73 @@
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard - Gestão de Espaços</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; padding: 40px; }
+            .container { max-width: 1000px; margin: 0 auto; }
+            .header { margin-bottom: 30px; }
+            .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+            .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+            .kpi-title { font-size: 14px; color: #6b7280; text-transform: uppercase; font-weight: bold; margin-bottom: 10px; }
+            .kpi-value { font-size: 32px; font-weight: 800; color: #3b82f6; margin: 0; }
+            .alert-value { color: #ef4444; }
+            .justificativas li { margin-bottom: 10px; line-height: 1.5; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Painel Integrado de Alocação (MVP)</h1>
+                <p>Execução: exec-20260830154511 | Data: 2026-08-30T15:45:11.151836</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="card">
+                    <div class="kpi-title">Ocupação Média Global</div>
+                    <div class="kpi-value">91.8%</div>
+                </div>
+                <div class="card">
+                    <div class="kpi-title">Equipes Alocadas</div>
+                    <div class="kpi-value">3 / 4</div>
+                </div>
+                <div class="card border-red">
+                    <div class="kpi-title">Exceções / Sem Sala</div>
+                    <div class="kpi-value alert-value">1</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <h2 style="margin-top: 0;">Gráfico de Ocupação por Sala</h2>
+                <canvas id="graficoOcupacao" height="80"></canvas>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top: 0;">Governança e Explicabilidade</h2>
+                <ul class="justificativas">
+    <li><strong>Equipe Desenvolvimento A -> Sala 701:</strong> Sala 701 recomendada (Ocupação: 92.0%). Andar preferencial atendido.</li><li><strong>Equipe RH -> Sala 503:</strong> Sala 503 recomendada (Ocupação: 93.3%). Andar preferencial atendido.</li><li><strong>Equipe Marketing -> Sala 702:</strong> Sala 702 recomendada (Ocupação: 90.0%). Melhor equilíbrio contra ociosidade.</li><li style='color: #ef4444;'><strong>ALERTA (Equipe Delta):</strong> Capacidade mínima (92) ou acessibilidade não atendida.</li>
+                </ul>
+            </div>
+        </div>
+
+        <script>
+            const ctx = document.getElementById('graficoOcupacao');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ["701", "503", "702"],
+                    datasets: [{
+                        label: 'Ocupação (%)',
+                        data: [92.0, 93.3, 90.0],
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 4
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+        </script>
+    </body>
+    </html>
+    
